@@ -1,0 +1,278 @@
+:root{
+    --primary-color : #0B0D17;
+    --secondary-color :#1F2937 ;
+    --tertiary-color : #00F5FF;
+}
+
+*{
+    box-sizing: border-box;
+    padding: 0; margin: 0;
+}
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+
+h1, .movieTitle p{
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+}
+
+html{
+    font-family: "Quicksand", sans-serif;
+}
+
+header{
+    display: flex;
+    width: 100vw; height: 70px;
+    justify-content: space-between;  padding: 10px;
+    align-items: center;
+    background-color: var(--secondary-color);
+    border-bottom: 1px solid var(--tertiary-color);
+    overflow: hidden;
+    position: sticky; top: 0; left: 0; right: 0;
+}
+body{
+background: var(--primary-color);
+background-repeat: no-repeat;
+background-size: cover;
+width: 100vw;
+min-height: 100vh;
+} 
+
+
+header h1{
+    color: white;
+    font-size: 60px;
+}
+header span{
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px var(--tertiary-color);
+}
+.search{
+    width: max-content;
+    position: relative;
+    width: 400px; height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.search input{
+    
+    border: 1px solid var(--tertiary-color);
+    background-color: rgb(128, 128, 128, 0.2);
+    outline: none;
+    width: 90%; height: 100%;
+    color: white;
+    padding: 10px;
+    font-size: larger;
+    border-radius: 8px 0 0 8px;
+    
+
+}
+.search label{
+    width: 10%; height: 100%;
+    border-radius: 0 8px 8px 0;
+    background-color:var(--tertiary-color);
+    font-size: 30px;
+    color: var(--primary-color);
+    display: flex; align-items: center; justify-content: center;
+    
+}
+.rightHeader{
+    display: flex; justify-content: center; align-items: center; gap: 30px;
+}
+.notification{
+    color: white;
+    position: relative;
+    font-size: 30px;
+}
+.notification p{
+    position: absolute;
+    font-size: 10px;
+    color: black;
+    text-align: center;
+    background-color: var(--tertiary-color);
+    width: 20px; height: 20px;
+    padding: 2px; border-radius: 50%;
+    top: -4px;
+    right: -2px;
+    display: flex; align-items: center; justify-content: center;
+}
+.profile img{
+    width: 50px; height: 50px; object-fit: cover; object-position: center;
+    border-radius: 50%;
+}
+main{
+    display: flex;
+    flex-direction: row;
+    
+}
+
+aside{
+    background-color: var(--secondary-color);
+    border-right: 1px solid var(--tertiary-color);
+    padding: 10px;
+    width: 15%; height: calc(100vh - 70px);
+    display: flex; justify-content: center;
+    position: fixed; top: 70px;
+
+}
+
+aside ul li a{
+    display: block;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--tertiary-color);
+    transition: all ease 0.2s;
+}
+aside ul{
+    list-style: none;
+    display: flex; flex-direction: column; gap: 20px;
+}
+aside ul li a:hover{
+    background-color: var(--tertiary-color);
+    color: var(--primary-color);
+}
+
+
+
+
+
+article{
+    width: 85%;
+    padding: 30px;
+    margin-left: 15%;
+    
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+
+.movieBox{
+    
+    width: 100%; max-width: 350px;
+    background-color: var(--secondary-color);
+    border-radius: 15px;
+    padding: 15px;
+    transition: 0.3s ease;
+    
+}
+
+.movieBox:hover{
+    transform: scale(1.03);
+    box-shadow: 0 0 15px var(--tertiary-color); 
+}
+
+.movieBox img{
+    width: 100%; border-radius: 10px; object-fit: cover;
+    text-align: center;
+}
+.movieTitle{
+    width: 100%;
+    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    color: white;
+    flex: 1 1 auto;
+}
+.movieTitle img{
+    width: 50px; height: 50px; object-fit: cover; object-position: center; border-radius: 50%;
+}
+.movieSub p{
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+.movieSub table td{
+    font-size: 12px;
+    color: #aaa;
+}
+
+.menuToggle{
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 768px){
+
+    .menuToggle{
+        display: block;
+    }
+
+    header h1{
+        font-size: 24px;
+    }
+    .search{
+        width: 200px;
+    }
+    .search input{
+        display: none;
+    }
+    .search label{
+        font-size: 12px;
+        width: 30px;
+        border-radius: 10px; height: 30px;
+    }
+
+    aside{
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        width: 70%;
+        height: calc(100vh - 70px);
+        z-index: 1000;
+        transition: 0.3s ease;
+    }
+
+    aside.active{
+        left: 0;
+    }
+
+    article{
+        width: 100%;
+        margin-left: 0;
+        padding: 15px;
+        grid-template-columns: 1fr;
+    }
+
+    .movieBox{
+        max-width: 100%;
+    }
+
+    .movieBox img{
+        height: 180px;
+    }
+
+    header{
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .rightHeader{
+        gap: 15px;
+    }
+
+    .notification i{
+        font-size: 24px;
+    }
+    .notification p{
+        height: 12px; width: 12px; top: 0;
+        right: 0;
+    }
+    .profile img{
+        display: none;
+    }
+
+    .movieTitle img{
+        width: 50px; height: 50px;
+    }
+    .movieSub p{
+        font-size: 10px; text-align: justify;
+    }
+    .movieSub table td{
+        font-size: 8px;
+    }
+}
